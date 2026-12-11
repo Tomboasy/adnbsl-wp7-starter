@@ -28,16 +28,10 @@ body {
 img,
 picture,
 video,
-canvas,
-svg {
+canvas {
 	display: block;
 	max-width: 100%;
 	height: auto;
-}
-
-img[alt=""],
-img:not([alt]) {
-	outline: 1px dashed var(--wp--preset--color--warning, #8a6a00);
 }
 
 input,
@@ -50,10 +44,6 @@ select {
 :focus-visible {
 	outline: 2px solid var(--wp--preset--color--accent, #2c5aa0);
 	outline-offset: 2px;
-}
-
-:focus:not(:focus-visible) {
-	outline: none;
 }
 
 .skip-link {

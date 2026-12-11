@@ -5,6 +5,10 @@
 	margin-block-end: var(--wp--preset--spacing--sm, 1rem);
 }
 
+.c-slider:not(.is-interactive):not(.c-slider-editor) .c-slider__toolbar {
+	display: none;
+}
+
 .c-slider__btn {
 	font: inherit;
 	font-size: var(--wp--preset--font-size--sm, 0.875rem);
@@ -30,14 +34,15 @@
 	outline-offset: 4px;
 }
 
-.c-slider__slide {
+.c-slider__track > * {
 	flex: 0 0 100%;
 	scroll-snap-align: start;
 	min-inline-size: 0;
+	margin: 0;
 }
 
 @media (min-width: 48rem) {
-	.c-slider__slide {
+	.c-slider__track > * {
 		flex-basis: calc(50% - var(--wp--preset--spacing--md, 1.5rem) / 2);
 	}
 }

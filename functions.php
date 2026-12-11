@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADNBSL_THEME_VERSION', '1.0.0' );
+define( 'ADNBSL_THEME_VERSION', '1.2.0' );
 define( 'ADNBSL_THEME_DIR', get_template_directory() );
 define( 'ADNBSL_THEME_URI', get_template_directory_uri() );
 
@@ -20,5 +20,4 @@ require_once ADNBSL_THEME_DIR . '/inc/enqueue.php';
 require_once ADNBSL_THEME_DIR . '/inc/blocks.php';
 require_once ADNBSL_THEME_DIR . '/inc/patterns.php';
 require_once ADNBSL_THEME_DIR . '/inc/editor.php';
-require_once ADNBSL_THEME_DIR . '/inc/performance.php';
 require_once ADNBSL_THEME_DIR . '/inc/security.php';

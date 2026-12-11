@@ -110,3 +110,9 @@ Effectue une comparaison régulière entre la référence et le WordPress local 
 [INDIQUER ICI]
 
 Commence par lire `AGENTS.md`, auditer les références et me présenter brièvement le mapping WordPress et le plan de réalisation avant de modifier le thème.
+
+Starter 1.2 : lire docs/demarrer-un-client.md et docs/recette.md. Le contenu
+d’accueil appartient à une Page composée de blocs, pas à front-page.html.
+Utiliser les compositions de page et le modèle sans titre ; proposer une
+structure contentOnly lorsque le projet est prêt à être confié au client.
+Comparer l’éditeur et le site à largeur de viewport égale.

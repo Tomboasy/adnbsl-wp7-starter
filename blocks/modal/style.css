@@ -42,3 +42,13 @@
 .c-modal__trigger {
 	cursor: pointer;
 }
+
+/* Sans JS, le contenu du dialogue reste accessible en ligne. */
+.c-modal:not(.is-interactive) .c-modal__dialog {
+	position: static;
+	margin-inline: 0;
+}
+
+.c-modal:not(.is-interactive) :is(.c-modal__trigger, .c-modal__close) {
+	display: none;
+}

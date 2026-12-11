@@ -1,53 +1,53 @@
 import { store, getElement } from '@wordpress/interactivity';
 
-function slides( track ) {
-	return track ? Array.from( track.children ) : [];
-}
-
 function go( track, direction ) {
 	if ( ! track ) {
 		return;
 	}
-	const items = slides( track );
+	const items = Array.from( track.children );
 	if ( ! items.length ) {
 		return;
 	}
-	const width = track.clientWidth || 1;
-	const current = Math.round( track.scrollLeft / width );
+	const rtl = getComputedStyle( track ).direction === 'rtl';
+	const edge = rtl ? 'right' : 'left';
+	const origin = track.getBoundingClientRect()[ edge ];
+	let current = 0;
+	let distance = Infinity;
+	items.forEach( ( item, index ) => {
+		const delta = Math.abs( item.getBoundingClientRect()[ edge ] - origin );
+		if ( delta < distance ) {
+			current = index;
+			distance = delta;
+		}
+	} );
 	const next = Math.min( items.length - 1, Math.max( 0, current + direction ) );
-	items[ next ].scrollIntoView( { behavior: 'smooth', inline: 'start', block: 'nearest' } );
+	const behavior = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 'instant' : 'smooth';
+	// Ne pas faire défiler verticalement toute la page avec scrollIntoView().
+	track.scrollBy( { left: items[ next ].getBoundingClientRect()[ edge ] - origin, behavior } );
 }
 
 store( 'adnbsl/slider', {
-	actions: {
-		prev( event ) {
-			const root = event.target.closest( '.c-slider' );
-			go( root ? root.querySelector( '.c-slider__track' ) : null, -1 );
-		},
-		next( event ) {
-			const root = event.target.closest( '.c-slider' );
-			go( root ? root.querySelector( '.c-slider__track' ) : null, 1 );
-		},
-		onKey( event ) {
-			if ( event.key === 'ArrowLeft' ) {
-				event.preventDefault();
-				go( event.currentTarget, -1 );
-			}
-			if ( event.key === 'ArrowRight' ) {
-				event.preventDefault();
-				go( event.currentTarget, 1 );
-			}
-		},
-	},
 	callbacks: {
 		init() {
+			getElement().ref.classList.add( 'is-interactive' );
+		},
+	},
+	actions: {
+		prev( event ) {
+			go( event.target.closest( '.c-slider' )?.querySelector( '.c-slider__track' ), -1 );
+		},
+		next( event ) {
+			go( event.target.closest( '.c-slider' )?.querySelector( '.c-slider__track' ), 1 );
+		},
+		onKey( event ) {
 			const track = getElement().ref;
-			if ( ! track ) {
+			// Conserver le comportement des champs et des liens dans les slides.
+			if ( event.target !== track || ! [ 'ArrowLeft', 'ArrowRight' ].includes( event.key ) ) {
 				return;
 			}
-			slides( track ).forEach( function ( child ) {
-				child.classList.add( 'c-slider__slide' );
-			} );
+			event.preventDefault();
+			const rtl = getComputedStyle( track ).direction === 'rtl';
+			go( track, ( event.key === 'ArrowRight' ? 1 : -1 ) * ( rtl ? -1 : 1 ) );
 		},
 	},
 } );

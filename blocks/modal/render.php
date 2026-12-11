@@ -15,6 +15,8 @@ $label = isset( $attributes['triggerLabel'] ) && $attributes['triggerLabel']
 	? $attributes['triggerLabel']
 	: __( 'Ouvrir', 'adnbsl-wp7-starter' );
 
+$dialog_label = ! empty( $attributes['dialogLabel'] ) ? $attributes['dialogLabel'] : __( 'Informations', 'adnbsl-wp7-starter' );
+
 $uid = wp_unique_id( 'adnbsl-modal-' );
 
 $wrapper_attributes = get_block_wrapper_attributes(
@@ -44,7 +46,8 @@ $wrapper_attributes = get_block_wrapper_attributes(
 		data-wp-init="callbacks.init"
 		data-wp-watch="callbacks.syncOpen"
 		data-wp-on--close="actions.onNativeClose"
-		aria-labelledby="<?php echo esc_attr( $uid ); ?>-title"
+		aria-label="<?php echo esc_attr( $dialog_label ); ?>"
+		open
 	>
 		<button
 			type="button"
@@ -54,7 +57,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 			<span class="u-visually-hidden"><?php esc_html_e( 'Fermer', 'adnbsl-wp7-starter' ); ?></span>
 			<span aria-hidden="true">&times;</span>
 		</button>
-		<div class="c-modal__content" id="<?php echo esc_attr( $uid ); ?>-title">
+		<div class="c-modal__content is-layout-flow">
 			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InnerBlocks déjà échappés par le Core. ?>
 		</div>
 	</dialog>

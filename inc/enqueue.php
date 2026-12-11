@@ -36,32 +36,10 @@ function adnbsl_enqueue_frontend(): void {
 	}
 
 	wp_enqueue_script(
-		'adnbsl-navigation',
-		adnbsl_asset_uri( 'assets/js/navigation.js' ),
-		array(),
-		adnbsl_asset_version( 'assets/js/navigation.js' ),
-		array(
-			'in_footer' => true,
-			'strategy'  => 'defer',
-		)
-	);
-
-	wp_enqueue_script(
 		'adnbsl-animations',
 		adnbsl_asset_uri( 'assets/js/animations.js' ),
 		array(),
 		adnbsl_asset_version( 'assets/js/animations.js' ),
-		array(
-			'in_footer' => true,
-			'strategy'  => 'defer',
-		)
-	);
-
-	wp_enqueue_script(
-		'adnbsl-main',
-		adnbsl_asset_uri( 'assets/js/main.js' ),
-		array( 'adnbsl-navigation', 'adnbsl-animations' ),
-		adnbsl_asset_version( 'assets/js/main.js' ),
 		array(
 			'in_footer' => true,
 			'strategy'  => 'defer',

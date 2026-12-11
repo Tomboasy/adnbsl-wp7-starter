@@ -6,16 +6,26 @@
 	"category": "adnbsl",
 	"icon": "editor-expand",
 	"description": "Dialogue accessible (élément dialog natif + Interactivity API).",
-	"keywords": ["dialog", "popup", "lightbox"],
+	"keywords": [
+		"dialog",
+		"popup",
+		"lightbox"
+	],
 	"textdomain": "adnbsl-wp7-starter",
 	"attributes": {
 		"triggerLabel": {
 			"type": "string",
 			"default": "Ouvrir"
+		},
+		"dialogLabel": {
+			"type": "string",
+			"default": "Informations"
 		}
 	},
 	"supports": {
-		"align": ["wide"],
+		"align": [
+			"wide"
+		],
 		"anchor": true,
 		"html": false,
 		"spacing": {

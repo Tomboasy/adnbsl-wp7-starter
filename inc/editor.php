@@ -15,7 +15,6 @@ function adnbsl_editor_styles(): void {
 		array(
 			'assets/css/base.css',
 			'assets/css/utilities.css',
-			'assets/css/animations.css',
 			'assets/css/frontend.css',
 			'assets/css/editor.css',
 		)
@@ -34,6 +33,22 @@ function adnbsl_disable_remote_patterns(): bool {
 	return false;
 }
 add_filter( 'should_load_remote_block_patterns', 'adnbsl_disable_remote_patterns' );
+
+/**
+ * Les clients éditent le contenu ; les concepteurs conservent les outils
+ * de structure. Filtrable pour les rôles spécifiques des projets clients.
+ * Ces réglages sont une aide UX, pas une frontière de sécurité.
+ *
+ * @param array $settings Réglages Core de l’éditeur.
+ * @return array
+ */
+function adnbsl_editor_permissions( array $settings ): array {
+	$can_design = (bool) apply_filters( 'adnbsl_can_design', current_user_can( 'edit_theme_options' ) );
+	$settings['canLockBlocks']       = $can_design;
+	$settings['codeEditingEnabled'] = $can_design;
+	return $settings;
+}
+add_filter( 'block_editor_settings_all', 'adnbsl_editor_permissions' );
 
 /**
  * Retire les patterns Core de l’inséreur.

@@ -20,14 +20,3 @@ function adnbsl_generic_login_error(): string {
 	return __( 'Identifiants incorrects.', 'adnbsl-wp7-starter' );
 }
 add_filter( 'login_errors', 'adnbsl_generic_login_error' );
-
-/**
- * Ce thème n’enregistre aucun CPT ni taxonomie personnalisée.
- *
- * Si un projet client en a réellement besoin, la décision et le code
- * appartiennent à ce projet — jamais au starter générique.
- */
-function adnbsl_assert_no_starter_cpt(): void {
-	// Intentionnellement vide : documentation exécutable pour les agents.
-}
-add_action( 'init', 'adnbsl_assert_no_starter_cpt', 99 );

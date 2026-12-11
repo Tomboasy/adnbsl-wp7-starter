@@ -6,7 +6,7 @@ store( 'adnbsl/stats', {
 			const context = getContext();
 			const el = getElement().ref;
 
-			if ( ! context.animate || ! el ) {
+			if ( ! context.animate || ! el || ! ( 'IntersectionObserver' in window ) ) {
 				context.display = context.value;
 				return;
 			}
@@ -29,7 +29,8 @@ store( 'adnbsl/stats', {
 
 						function tick( now ) {
 							const progress = Math.min( 1, ( now - start ) / duration );
-							context.display = Math.round( target * progress );
+							const decimals = Math.min( 6, ( String( target ).split( '.' )[ 1 ] || '' ).length );
+							context.display = progress === 1 ? target : Number( ( target * progress ).toFixed( decimals ) );
 							if ( progress < 1 ) {
 								requestAnimationFrame( tick );
 							}

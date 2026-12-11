@@ -6,7 +6,11 @@
 	"category": "adnbsl",
 	"icon": "chart-bar",
 	"description": "Indicateur numérique simple, compteur optionnel à l’apparition.",
-	"keywords": ["number", "counter", "stat"],
+	"keywords": [
+		"number",
+		"counter",
+		"stat"
+	],
 	"textdomain": "adnbsl-wp7-starter",
 	"attributes": {
 		"value": {
@@ -31,7 +35,9 @@
 		}
 	},
 	"supports": {
-		"align": ["wide"],
+		"align": [
+			"wide"
+		],
 		"anchor": true,
 		"html": false,
 		"color": {
@@ -44,7 +50,7 @@
 		},
 		"typography": {
 			"fontSize": true,
-			"fontWeight": true
+			"__experimentalFontWeight": true
 		},
 		"interactivity": true
 	},

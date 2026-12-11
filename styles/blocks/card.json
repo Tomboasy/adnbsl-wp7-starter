@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"slug": "card",
+	"title": "Carte",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"border": {
+			"color": "var:preset|color|border",
+			"width": "1px",
+			"style": "solid",
+			"radius": "var:preset|border-radius|md"
+		},
+		"color": {
+			"background": "var:preset|color|surface",
+			"text": "var:preset|color|foreground"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var:preset|spacing|md",
+				"right": "var:preset|spacing|md",
+				"bottom": "var:preset|spacing|md",
+				"left": "var:preset|spacing|md"
+			}
+		},
+		"shadow": "var:preset|shadow|sm"
+	}
+}

@@ -1,11 +1,12 @@
-.c-modal-editor {
-	border: 1px dashed var(--wp--preset--color--border, #e4e4e7);
-	padding: var(--wp--preset--spacing--md, 1.5rem);
-	border-radius: var(--wp--preset--border-radius--sm, 0.25rem);
+/* Le contenu doit rester accessible en entier pendant l’édition. */
+.c-modal-editor__dialog {
+	max-block-size: none;
+	margin-block: var(--wp--preset--spacing--md) 0;
+	margin-inline: 0;
+	overflow: visible;
 }
 
-.c-modal-editor__label {
-	font-size: var(--wp--preset--font-size--sm, 0.875rem);
-	color: var(--wp--preset--color--muted, #5c5c5c);
-	margin: 0 0 0.75rem;
+.c-modal-editor .c-modal__trigger,
+.c-modal-editor .c-modal__close {
+	cursor: default;
 }

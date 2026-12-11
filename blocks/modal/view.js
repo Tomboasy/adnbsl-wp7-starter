@@ -18,6 +18,9 @@ store( 'adnbsl/modal', {
 			if ( dialog && typeof dialog.close === 'function' && dialog.open ) {
 				dialog.close();
 			}
+			if ( dialog ) {
+				dialog.closest( '.c-modal' ).classList.add( 'is-interactive' );
+			}
 		},
 		syncOpen() {
 			const dialog = getElement().ref;

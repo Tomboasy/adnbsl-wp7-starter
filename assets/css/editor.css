@@ -3,18 +3,18 @@
  * Chargé uniquement dans l’éditeur (add_editor_style).
  */
 
-.editor-styles-wrapper {
-	font-family: var(--wp--preset--font-family--system-sans);
-	color: var(--wp--preset--color--foreground);
-	background: var(--wp--preset--color--background);
-}
-
-.editor-styles-wrapper .wp-block-post-content,
-.editor-styles-wrapper .is-root-container {
-	max-inline-size: var(--wp--style--global--content-size, 42rem);
-}
-
-.block-editor-block-list__block[data-animate] {
+/* Core fournit les largeurs, le centrage et le padding racine depuis theme.json.
+ * Ne pas limiter .is-root-container ou .wp-block-post-content : ces wrappers
+ * doivent aussi contenir des blocs alignwide et alignfull. */
+.editor-styles-wrapper [data-animate] {
 	opacity: 1;
 	transform: none;
+	animation: none;
+}
+
+/* Le Site Editor ajoute display:flow-root après les styles du thème.
+ * Préserver le squelette vertical des modèles, sans toucher au canevas des pages. */
+.editor-styles-wrapper .wp-site-blocks.is-root-container {
+	display: flex;
+	flex-direction: column;
 }

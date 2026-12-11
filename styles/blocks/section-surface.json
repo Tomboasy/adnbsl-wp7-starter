@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"slug": "section-surface",
+	"title": "Section douce",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|surface",
+			"text": "var:preset|color|foreground"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var:preset|spacing|section",
+				"bottom": "var:preset|spacing|section",
+				"left": "var:custom|container|padding",
+				"right": "var:custom|container|padding"
+			}
+		}
+	}
+}

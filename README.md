@@ -1,296 +1,194 @@
 # ADNB SL WP7 Starter
 
-Starter de **thème WordPress 7 natif** (block theme) pour produire rapidement des sites sur mesure avec Cursor.
+Thème de départ WordPress natif pour des sites clients sur mesure. Blocs Core,
+Site Editor, compositions et `theme.json` : le contenu des pages reste dans
+**Pages**, l’identité visuelle dans le thème. Aucun constructeur de pages,
+aucun CPT, aucune taxonomie métier, aucune dépendance frontend externe.
 
-Ce n’est **pas** un site headless. Le frontend est rendu par WordPress : Block Theme, Gutenberg, Site Editor, `theme.json`, Core Blocks, Patterns, Query Loop, Interactivity API.
+Version **1.2.0**. [Changements et recette 1.2](docs/rapport-recette-1.2.md). WordPress 7.0 minimum, PHP 8.1 minimum. Recette exécutée sur
+WordPress 7.0.4 / PHP 8.4.13. Aucun build npm ni plugin n’est nécessaire pour
+installer ou utiliser le thème. Les outils de développement sont facultatifs.
 
-Identité visuelle volontairement **neutre**. L’architecture est fournie ; le look d’un client se construit ensuite.
+## Démarrage en cinq minutes
 
-Aucun Custom Post Type. Aucune taxonomie personnalisée. Aucun modèle de données métier.
+1. Installer le dossier `adnbsl-wp7-starter` dans `wp-content/themes/`, ou
+   téléverser le ZIP dans Apparence → Thèmes. Activer le thème.
+2. Créer une page **Accueil**. Choisir le modèle **Page sans titre (sections)**.
+3. Dans les compositions du thème, choisir **Page — Accueil** ou
+   **Page — Accueil protégé (contenu seulement)**. WordPress peut aussi proposer
+   ces compositions à la création d’une page.
+4. Remplacer les textes et les images, puis renseigner les liens des boutons.
+5. Dans Réglages → Lecture, choisir cette page comme **page d’accueil statique**.
+6. Dans Apparence → Éditeur, personnaliser l’en-tête, le pied de page, les styles
+   et les blocs Navigation. Choisir les menus dans ces blocs.
 
----
+Aucune page, menu, option ou donnée n’est créée automatiquement à l’activation.
+Si l’affichage de l’accueil reste « derniers articles », `home.html` présente
+le journal. Il n’y a plus d’accueil de démonstration caché dans un modèle.
 
-## Objectif
+## Éditeur et site public
 
-Partir de cette base, fournir à Cursor :
+`theme.json` définit les mêmes polices, couleurs, espacements et largeurs pour
+les deux rendus. Les feuilles de base, utilitaires et composants sont également
+chargées dans le canevas via `add_editor_style()`. `editor.css` ne contient que
+les exceptions propres à l’édition ; il n’impose aucune largeur au canevas.
 
-- une URL d’inspiration ;
-- un Figma ;
-- des captures ;
-- un concept graphique ;
-- un HTML/CSS/JS ;
-- ou une combinaison ;
+- Largeur de contenu : **45rem** ; grande largeur : **80rem** ; lecture : **42rem**.
+- Corps : **1rem**, stable. Titres : gamme fluide bornée entre 320px et 1440px.
+- Gouttière : un seul token `settings.custom.container.padding`.
+- Boutons : padding et épaisseur de bordure partagés, y compris en contraste renforcé.
+- Modèles : `.site-main` désigne la même zone flexible dans le Site Editor et sur le site.
+- Alignements normal / large / pleine largeur et centrage : gérés par Core.
+- Images décoratives : aucun contour de diagnostic sur le site public.
 
-et obtenir un **vrai thème WordPress 7**, administrable dans Gutenberg et le Site Editor.
+Une iframe de 850px et un site de 1440px sont deux viewports différents : les
+valeurs fluides et les retours à la ligne peuvent donc varier. Comparer à largeur
+égale, avec la même variation de style et le même contenu. Le titre de la page
+et les interfaces d’édition peuvent ajouter des zones qui ne font pas partie du
+contenu publié. Voir le [protocole de recette](docs/recette.md).
 
-Les règles permanentes pour les agents sont dans [`AGENTS.md`](AGENTS.md).
+## Modèles et compositions
 
----
+| Choix | Usage |
+| --- | --- |
+| Page (défaut) | Titre, image mise en avant facultative et contenu de lecture |
+| Page sans titre (sections) | Page composée de sections, avec son propre H1 |
+| Page pleine largeur | Contenu sans titre automatique ; paragraphes toujours contraints |
+| Page campagne (en-tête minimal) | Navigation et pied de page simplifiés |
+| Article / journal / archives / recherche / 404 | Modèles natifs et Query Loop |
 
-## Prérequis
+Les deux modèles sans titre et pleine largeur ont aujourd’hui la même structure.
+Leurs noms sont conservés pour les usages et les pages existantes.
 
-Confirmés sur l’environnement de référence :
+27 compositions sont fournies, dont quatre pages complètes : accueil,
+présentation, contact et accueil protégé. Les compositions de services et projets
+sont des assemblages visuels de blocs, sans modèle de données métier.
+**Référence — Typographie et composants** sert de page témoin lors d’un projet.
+Les compositions `hidden-*` servent uniquement aux modèles.
 
-| Élément | Valeur |
-|---|---|
-| WordPress | 7.0.4 |
-| PHP | 8.1+ (8.4 testé) |
-| `theme.json` | version **3**, schéma `https://schemas.wp.org/wp/7.0/theme.json` |
-| Interactivity API | disponible dans le Core |
-| Block Bindings API | disponible dans le Core |
-| Font Library | disponible |
+Chaque insertion crée du contenu indépendant. Changer un fichier de composition
+ne réécrit jamais les pages déjà enregistrées. Utiliser une composition
+synchronisée WordPress si un contenu doit vraiment être partagé.
 
-Plugins **non requis**. Compatible avec WooCommerce, SEO (Yoast / Rank Math), formulaires, Complianz, cache, sécurité, ACF — s’ils sont ajoutés plus tard.
+## Édition pour les clients
 
----
+La composition d’accueil protégée utilise `templateLock: contentOnly` : textes,
+images et liens peuvent être édités en préservant la structure. Les autres
+compositions restent libres pour construire un nouveau design.
 
-## Installation
+Les utilisateurs ayant `edit_theme_options` conservent les contrôles de
+verrouillage et l’éditeur de code. Les autres utilisateurs travaillent avec les
+contrôles de contenu. Le filtre `adnbsl_can_design` permet d’adapter ce choix aux
+rôles d’un projet. Ce réglage facilite l’édition ; ce n’est pas une protection de
+sécurité ou une interdiction serveur de modifier du HTML.
 
-1. Copier le dossier `adnbsl-wp7-starter` dans `wp-content/themes/`.
-2. Apparence → Thèmes → activer **ADNB SL WP7 Starter**.
-3. Apparence → Éditeur pour header, footer, templates et styles globaux.
-4. Créer un menu et l’assigner au bloc Navigation du header.
+[Guide client](docs/guide-client.md) · [Créer un projet client](docs/demarrer-un-client.md)
 
-Aucun plugin obligatoire. Aucun build npm n’est requis pour faire tourner le starter.
+## Design system
 
----
+| Élément | Source |
+| --- | --- |
+| Couleurs | `settings.color.palette` : primary, secondary, accent, foreground, background, surface, muted, border, success, warning, error |
+| Typographie | `settings.typography` : xs, sm, base, md, lg, xl, 2-xl, 3-xl, display |
+| Espacements | `settings.spacing.spacingSizes` : xs, sm, md, lg, xl, 2-xl, section |
+| Largeurs et gouttière | `settings.layout` et `settings.custom` |
+| Rayons, ombres | Presets natifs border-radius et shadow |
+| Variations globales | `styles/light.json`, `dark.json`, `high-contrast.json` |
+| Styles de blocs | `styles/blocks/` : Carte, Section douce, Introduction, Secondaire |
 
-## Activation
+Polices système par défaut ; polices locales possibles dans `assets/fonts/`.
+Pas de requête Google Fonts. Les couleurs et tailles arbitraires sont limitées,
+les blocs Core restent disponibles. Pas de liste blanche susceptible de masquer
+les blocs d’un plugin de formulaires ou d’un autre outil client.
 
-Après activation :
-
-- la page d’accueil utilise `templates/front-page.html` (hero + features + CTA) ;
-- les pages utilisent `templates/page.html` ;
-- le blog utilise `templates/home.html` + Query Loop ;
-- les variations de style Light / Dark / High contrast sont dans `styles/`.
-
----
+Les styles de blocs sont des fichiers JSON natifs découverts par WordPress ;
+ils restent modifiables dans le Site Editor. Changer les tokens avant d’ajouter
+une règle CSS. Un alias CSS conserve l’ancien spacing `--wp--preset--spacing--2xl`
+pour les contenus enregistrés avant la normalisation vers `2-xl`.
 
 ## Architecture
 
-```
-adnbsl-wp7-starter/
-├── style.css                 # En-tête du thème uniquement
-├── functions.php             # Charge /inc/ — ne pas en faire un monolithe
-├── theme.json                # Source principale du design system
-├── screenshot.png
-├── README.md
-├── AGENTS.md
-├── templates/                # Templates FSE
-├── parts/                    # Header / footer
-├── patterns/                 # Compositions de Core Blocks
-├── blocks/                   # Custom blocks (seulement si justifiés)
-├── inc/                      # PHP modulaire
-├── assets/css|js|fonts|icons|images
-├── styles/                   # Variations de style
-└── languages/
-```
+- `functions.php` charge les modules de `inc/`.
+- `theme.json` : design system et réglages disponibles dans l’éditeur.
+- `templates/`, `parts/` : mise en page et zones globales, en blocs.
+- `patterns/` : compositions de blocs insérables et pages de départ.
+- `styles/` : variations globales et styles de blocs.
+- `assets/css/` : base partagée, utilitaires, composants, animations et exceptions éditeur.
+- `blocks/` : trois blocs spécifiques avec `block.json`, rendu PHP et scripts conditionnels.
+- `tests/` : contrôles d’intégration et de sérialisation Gutenberg.
+- `docs/` : audit, guide de développement, guide client et recette.
 
-### Modules PHP (`inc/`)
+Conventions : `.site-*`, `.c-*`, `.u-*`, `.is-*`. Pas de framework CSS parallèle.
+Les contraintes et la procédure de travail sont dans [AGENTS.md](AGENTS.md).
 
-| Fichier | Rôle |
-|---|---|
-| `setup.php` | Textdomain, supports, menus, WooCommerce optionnel |
-| `enqueue.php` | CSS/JS frontend (defer) |
-| `blocks.php` | Catégorie + auto-register des dossiers avec `block.json` |
-| `patterns.php` | Catégories de patterns |
-| `editor.php` | Styles éditeur, pas de patterns distants WordPress.org |
-| `performance.php` | Réglages compatibles Core (pas de hacks anti-jQuery) |
-| `security.php` | Durcissements minimaux, pas de couche parallèle au Core |
-| `helpers.php` | URI / version d’assets |
+## Interactions et performance
 
-### CSS
+| Bloc | Comportement |
+| --- | --- |
+| `adnbsl/modal` | Dialog natif, nom accessible configurable, Échap, retour du focus ; contenu en ligne sans JS |
+| `adnbsl/slider` | Scroll-snap, une carte sur mobile et deux sur ordinateur, boutons et flèches clavier, reduced motion |
+| `adnbsl/stats` | Valeur finale disponible dans le HTML ; taille et graisse natives, animation facultative, décimales conservées |
+| Accordéon | `core/accordion`, sans doublon personnalisé |
 
-| Fichier | Responsabilité |
-|---|---|
-| `base.css` | Reset léger, HTML, focus |
-| `utilities.css` | Utilitaires `.u-*` réellement nécessaires |
-| `animations.css` | `data-animate` |
-| `frontend.css` | Globaux frontend hors `theme.json` |
-| `editor.css` | Canvas Gutenberg ≈ frontend |
+Les blocs spécifiques chargent leurs assets via `block.json`. Aucun React de
+thème sur le frontend. Les contrôles d’édition utilisent les packages Gutenberg
+fournis par WordPress et ne nécessitent pas de compilation.
 
-Conventions : `.site-*`, `.c-*`, `.u-*`, `.is-*`, `.has-*`.
-
-### Écarts documentés vs l’arborescence demandée
-
-1. **Pas de custom block Accordion.** WordPress 7.0.4 fournit `core/accordion`. Voir `blocks/accordion/README.md` et le pattern `faq`.
-2. **`assets/css/editor.css`** ajouté pour coller l’éditeur au frontend.
-3. **Patterns `hidden-*`** ajoutés pour DRY des templates (query loop, meta, search, comments). `Inserter: no`.
-4. **Marquee et Timeline** : structure + README, pas d’implémentation complexe. Sans `block.json` ils ne sont pas enregistrés.
-5. **Aucun CPT / taxonomie.**
-
----
-
-## Design system (`theme.json`)
-
-Tokens sémantiques :
-
-- Couleurs : `primary`, `secondary`, `accent`, `foreground`, `background`, `surface`, `muted`, `border`, `success`, `warning`, `error`
-- Type : `xs`, `sm`, `base`, `md`, `lg`, `xl`, `2-xl`, `3-xl`, `display` (fluide). Les slugs `2xl`/`3xl` deviennent `2-xl`/`3-xl` : WordPress kebab-case les identifiants qui commencent par un chiffre.
-- Spacing : `xs` → `section`
-- Layout : `contentSize` 42rem, `wideSize` 75rem, tokens `custom.layout.reading|content|wide|full`
-- Radius, shadows, transitions, container padding
-
-Choix client **volontairement limités** : pas de palette Core, pas de tailles custom arbitraires, pas de largeurs de contenu custom.
-
-Fonts par défaut : stacks **système**. Aucune Google Font. Voir `assets/fonts/README.md`.
-
----
-
-## Hiérarchie de construction d’un composant
-
-1. Core Block
-2. Pattern (composition de Core Blocks)
-3. Core Blocks + Block Bindings si une source native le justifie
-4. Custom Block
-
-Ne jamais créer un custom block si un assemblage propre de Core Blocks suffit.
-
----
-
-## Custom blocks fournis
-
-| Bloc | Statut |
-|---|---|
-| `adnbsl/modal` | Complet — `<dialog>` + Interactivity API |
-| `adnbsl/slider` | Complet — scroll-snap léger |
-| `adnbsl/stats` | Complet — compteur optionnel |
-| Accordion | **Core** `core/accordion` |
-| Marquee / Timeline | Structure uniquement |
-
-Éditeur : JS Gutenberg classique (`wp.blocks`), **sans npm**. Frontend : Script Modules + `@wordpress/interactivity`. React n’est pas utilisé sur le frontend.
-
----
-
-## Animations
+Un seul petit script global, différé, sert aux apparitions facultatives :
 
 ```html
 <div data-animate="fade-up" data-delay="150" data-duration="400">…</div>
-<div data-animate="fade-in"></div>
-<div data-animate="scale"></div>
-<div data-animate="parallax" data-speed="0.15"></div>
 ```
 
-CSS + IntersectionObserver. `prefers-reduced-motion` respecté. **GSAP n’est pas une dépendance.**
+Types : `fade-up`, `fade-in`, `scale`. Le contenu reste visible sans JavaScript,
+le mode reduced motion désactive les effets. L’ancien attribut `parallax` reste
+sans effet : une animation complexe appartient à un projet client justifié.
+Les scripts globaux sans effet visuel (`main.js`, `navigation.js`) ont été retirés.
+La navigation mobile reste celle de Core. Core gère aussi le lazy-loading et la
+priorité des images, sans promotion forcée de toutes les images mises en avant.
 
-### Ajouter GSAP (projet client uniquement)
+Les dossiers Marquee et Timeline documentent des pistes ; ils n’enregistrent pas
+de blocs incomplets. GSAP n’est pas une dépendance du starter.
 
-Dans `inc/enqueue.php` du projet, charger localement ou via npm **uniquement** si une animation complexe le justifie, et seulement sur les templates concernés :
+## Mise à jour et validation
 
-```php
-if ( is_front_page() ) {
-    wp_enqueue_script(
-        'gsap',
-        get_template_directory_uri() . '/assets/js/vendor/gsap.min.js',
-        array(),
-        '3.12.5',
-        array( 'in_footer' => true, 'strategy' => 'defer' )
-    );
-}
+Consulter [les notes de migration](docs/migration-1.1.md) avant de remplacer un
+thème déjà installé. Les styles et modèles enregistrés en base dans WordPress
+prennent priorité sur les fichiers ; la mise à jour ne les efface pas.
+
+Tests sur un site de recette avec le thème actif :
+
+```sh
+wp eval-file /chemin/du/theme/tests/integration.php --path=/chemin/wordpress
+npm ci
+npm run check
+npm test
 ```
 
-Ne pas ajouter GSAP au starter générique.
+Le script PHP ne crée et ne modifie aucun contenu. Exécuter la recette sur un
+WordPress isolé sans plugin métier : tout CPT ou taxonomie non natif est signalé.
+Les outils npm sont facultatifs et ne produisent aucun bundle frontend. Les
+schémas officiels inclus permettent à `npm run check` de fonctionner hors ligne
+après installation des dépendances de développement. Le contrôle Gutenberg doit
+être exécuté dans une page de recette ayant enregistré les blocs Core et leurs
+métadonnées serveur ; voir `tests/gutenberg-validation.js` et `docs/recette.md`.
+Le thème reste utilisable sans ces outils.
 
----
+Les plugins de formulaires, SEO, commerce ou cache sont facultatifs. Leurs hooks
+restent disponibles ; chaque combinaison de plugins doit être testée dans le
+projet client. Le starter n’invente pas de formulaire qui enverrait un message.
 
-## Créer un nouveau site à partir du starter
+Licence : GPL-2.0-or-later.
 
-1. Copier `adnbsl-wp7-starter` dans le thème du nouveau projet (renommer le dossier si besoin).
-2. Mettre à jour `style.css` (Theme Name, Text Domain) et le textdomain PHP si le slug change.
-3. Activer le thème.
-4. Fournir à Cursor les sources (URL, Figma, screenshots, contenu, assets **autorisés**).
-5. L’agent **doit** suivre `AGENTS.md` : Audit → Design system → Mapping WP → Contenu → Construction → Responsive → QA → Cleanup.
-6. Extraire la palette / type / spacing **dans `theme.json` avant** de coder les pages.
-7. Reproduire la direction artistique avec des blocs natifs. Ne pas coller un gros HTML.
-8. Ne pas copier logos, textes, photos ou code propriétaires d’un site tiers.
-9. Ne créer un CPT que sur **décision explicite** propre au projet client.
-10. Comparer référence vs local (navigateur) avant de déclarer une page terminée.
+La recette 1.2 compare 14 éléments témoins dans le Post Editor complet et sur le
+site à trois largeurs, puis dans les trois variations de style. Le rapport détaille
+le transport HTTP de recette de l’iframe, le contrôle du Site Editor et les limites.
 
----
+Pour générer une archive installable depuis la copie Git :
 
-## Modifier le design system
-
-1. Éditer `theme.json` (source de vérité).
-2. Ajuster une variation dans `styles/*.json` si le changement est thématique.
-3. N’ajouter du CSS que si `theme.json` ne peut pas l’exprimer.
-4. Vérifier Gutenberg **et** le frontend.
-
----
-
-## Créer un Pattern
-
-Fichier `patterns/nom.php` :
-
-```php
-<?php
-/**
- * Title: Nom
- * Slug: adnbsl-wp7-starter/nom
- * Categories: adnbsl-content
- */
-defined( 'ABSPATH' ) || exit;
-?>
-<!-- wp:group {"align":"full","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull"></div>
-<!-- /wp:group -->
+```sh
+python3 scripts/package-theme.py
 ```
 
-WordPress auto-découvre `/patterns`. Catégories dans `inc/patterns.php`.
-
----
-
-## Créer un Custom Block
-
-1. Confirmer qu’un Core Block / Pattern ne suffit pas.
-2. Créer `blocks/mon-bloc/block.json` (`apiVersion`: 3).
-3. Rendu PHP (`render.php`) si dynamique.
-4. Frontend : `viewScriptModule` + Interactivity API si interaction.
-5. Éditeur : `index.js` + `index.asset.php` (dépendances `wp-blocks`, etc.).
-6. `inc/blocks.php` enregistre tout dossier contenant `block.json`.
-7. JS chargé uniquement lorsque le bloc est présent (métadonnées du bloc).
-
----
-
-## Ajouter une interaction
-
-- Simple (toggle, modal, accordion) → Interactivity API.
-- Navigation overlay → déjà `core/navigation`.
-- Apparition au scroll → `data-animate`.
-- Complexe (timeline scrub, morph) → GSAP, projet client, enqueue conditionnel.
-
----
-
-## Bonnes pratiques
-
-- WordPress Core d’abord.
-- Mobile-first, `clamp()`, peu de breakpoints.
-- Accessibilité : sémantique, focus visible, pas d’ARIA cosmétique.
-- SEO : HTML propre, pas de meta hardcodées (Yoast / Rank Math).
-- Performance : pas de librairie globale inutile, pas de FontAwesome, pas de jQuery pour du JS moderne.
-- Sécurité : escape à la sortie, sanitize à l’entrée, `defined( 'ABSPATH' ) || exit`.
-- Pas de Next.js, Astro, React SPA, Elementor, Divi, Bootstrap, Tailwind global.
-
----
-
-## Mise à jour du starter
-
-1. Travailler dans un clone, pas sur un thème client déjà customisé.
-2. Ne pas merger aveuglément `theme.json` d’un client vers le starter.
-3. Remonter vers le starter uniquement les améliorations **génériques**.
-4. Conserver l’interdiction CPT / taxonomies.
-5. Vérifier la version WordPress cible (`Requires at least` dans `style.css`).
-6. Relire `AGENTS.md` après toute évolution du workflow.
-
----
-
-## Git
-
-`.gitignore` du thème ignore secrets, caches, logs, `node_modules`, dumps SQL.
-
-Ne jamais committer `wp-config.php`, uploads clients, clés API.
-
----
-
-## Licence
-
-GPL-2.0-or-later, comme WordPress.
+L’archive est créée dans `outputs/`. Les environnements locaux de recette,
+les dépendances npm et les données de test sont exclus.

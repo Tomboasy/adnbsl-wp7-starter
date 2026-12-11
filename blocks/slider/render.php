@@ -21,7 +21,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 <div
 	<?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	data-wp-interactive="adnbsl/slider"
-	<?php echo wp_interactivity_data_wp_context( array( 'index' => 0 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	data-wp-init="callbacks.init"
 >
 	<div class="c-slider__toolbar">
 		<button type="button" class="c-slider__btn" data-wp-on--click="actions.prev">
@@ -33,7 +33,6 @@ $wrapper_attributes = get_block_wrapper_attributes(
 	</div>
 	<div
 		class="c-slider__track"
-		data-wp-init="callbacks.init"
 		tabindex="0"
 		data-wp-on--keydown="actions.onKey"
 	>

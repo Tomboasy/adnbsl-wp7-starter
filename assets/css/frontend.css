@@ -13,10 +13,66 @@
 	flex-direction: column;
 }
 
-.wp-site-blocks > main,
-.wp-site-blocks > .wp-block-group:has(> main),
-.wp-site-blocks > header + * {
+.wp-site-blocks > .site-main {
 	flex: 1 0 auto;
+}
+
+/* Alias de migration pour les blocs enregistrés avant la version 1.1. */
+body {
+	--wp--preset--spacing--2xl: var(--wp--preset--spacing--2-xl);
+}
+
+.wp-block-button__link,
+.wp-element-button {
+	min-block-size: 2.75rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+.wp-block-heading,
+.wp-block-post-title,
+.wp-block-post-content p,
+.editor-styles-wrapper p {
+	overflow-wrap: anywhere;
+}
+
+.wp-block-table {
+	overflow-x: auto;
+}
+
+.wp-block-table :is(th, td) {
+	border-color: var(--wp--preset--color--border);
+	padding: 0.75rem 1rem;
+}
+
+.wp-block-table thead {
+	background: var(--wp--preset--color--surface);
+}
+
+.wp-block-details > summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.wp-block-code {
+	overflow-x: auto;
+}
+
+/* Limité aux formulaires du contenu : aucun effet sur les contrôles admin. */
+:where(.wp-block-post-content, .wp-block-comments, .wp-block-search) :where(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]), textarea, select) {
+	max-inline-size: 100%;
+	min-block-size: 2.75rem;
+	padding: 0.65rem 0.75rem;
+	border: 1px solid var(--wp--preset--color--muted);
+	border-radius: var(--wp--preset--border-radius--sm);
+	background: var(--wp--preset--color--background);
+	color: var(--wp--preset--color--foreground);
+}
+
+.wp-block-search__inside-wrapper {
+	gap: var(--wp--preset--spacing--xs);
 }
 
 .c-placeholder {

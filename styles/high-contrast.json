@@ -61,6 +61,13 @@
 					"color": "#8b0000"
 				}
 			]
+		},
+		"custom": {
+			"button": {
+				"border": {
+					"width": "2px"
+				}
+			}
 		}
 	},
 	"styles": {
@@ -72,7 +79,7 @@
 			},
 			"button": {
 				"border": {
-					"width": "2px",
+					"width": "var:custom|button|border|width",
 					"style": "solid",
 					"color": "var:preset|color|foreground"
 				}

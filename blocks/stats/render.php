@@ -29,7 +29,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 	echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		array(
 			'value'   => $value,
-			'display' => $animate ? 0 : $value,
+			'display' => $value,
 			'prefix'  => $prefix,
 			'suffix'  => $suffix,
 			'animate' => $animate,
@@ -38,7 +38,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 	?>
 >
 	<p class="c-stat__value">
-		<span><?php echo esc_html( $prefix ); ?></span><span data-wp-text="context.display"><?php echo esc_html( $animate ? '0' : (string) $value ); ?></span><span><?php echo esc_html( $suffix ); ?></span>
+		<span class="u-visually-hidden"><?php echo esc_html( $prefix . $value . $suffix ); ?></span><span aria-hidden="true"><span><?php echo esc_html( $prefix ); ?></span><span data-wp-text="context.display"><?php echo esc_html( (string) $value ); ?></span><span><?php echo esc_html( $suffix ); ?></span></span>
 	</p>
 	<?php if ( $label ) : ?>
 		<p class="c-stat__label"><?php echo esc_html( $label ); ?></p>
